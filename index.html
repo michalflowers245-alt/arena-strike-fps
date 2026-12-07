@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta name="description" content="Arena Strike 是一款浏览器中的 3D 单人 FPS 原型：在限时回合中与 AI 对手交战。" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Arena Strike｜浏览器 3D FPS 原型</title>
+  </head>
+  <body>
+    <div id="fatal-error" role="alert" hidden></div>
+    <div id="app">
+      <div id="hud">
+        <p id="pointer-warning" role="status" aria-live="polite" hidden>当前浏览器未能锁定鼠标。请使用支持 Pointer Lock 的桌面浏览器，并点击继续。</p>
+        <div id="top-bar">
+          <div class="stat"><span class="label">击杀</span><span id="kills">0</span></div>
+          <div class="stat"><span class="label">死亡</span><span id="deaths">0</span></div>
+          <div class="stat"><span class="label">时间</span><span id="timer">3:00</span></div>
+        </div>
+        <div id="crosshair"></div>
+        <div id="hitmarker"></div>
+        <div id="damage-vignette"></div>
+        <div id="bottom-bar">
+          <div class="hp-block">
+            <div class="hp-label">生命</div>
+            <div class="hp-bar"><div id="hp-fill"></div></div>
+            <div id="hp-text">100</div>
+          </div>
+          <div class="ammo-block">
+            <div id="ammo">30</div>
+            <div class="ammo-sep">/</div>
+            <div id="reserve">90</div>
+          </div>
+        </div>
+        <div id="killfeed"></div>
+      </div>
+
+      <div id="menu" class="overlay">
+        <div class="panel">
+          <h1>ARENA STRIKE</h1>
+          <p class="subtitle">浏览器 3D FPS 原型 · 180 秒回合 · 5 名 AI 对手</p>
+          <ul class="controls">
+            <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 · <kbd>Shift</kbd> 冲刺</li>
+            <li><kbd>鼠标</kbd> 瞄准 · <kbd>左键</kbd> 持续射击</li>
+            <li><kbd>R</kbd> 换弹 · <kbd>空格</kbd> 跳跃 · <kbd>Esc</kbd> 暂停</li>
+          </ul>
+          <p class="touch-hint">手机：左侧方向键移动，拖动场景转向，右侧按钮射击、跳跃和换弹。建议横屏。</p>
+          <button id="start-btn">开始比赛</button>
+        </div>
+      </div>
+
+      <div id="pause" class="overlay hidden">
+        <div class="panel">
+          <h2>已暂停</h2>
+          <button id="resume-btn">继续</button>
+        </div>
+      </div>
+
+      <div id="end" class="overlay hidden">
+        <div class="panel">
+          <h2 id="end-title">比赛结束</h2>
+          <p id="end-stats"></p>
+          <button id="restart-btn">再来一局</button>
+        </div>
+      </div>
+
+      <div id="mobile-controls" aria-label="触屏操作">
+        <div class="touch-pad" aria-label="移动">
+          <button class="touch-key up" data-key="KeyW" aria-label="前进">▲</button>
+          <button class="touch-key left" data-key="KeyA" aria-label="向左">◀</button>
+          <button class="touch-key down" data-key="KeyS" aria-label="后退">▼</button>
+          <button class="touch-key right" data-key="KeyD" aria-label="向右">▶</button>
+        </div>
+        <div class="touch-actions">
+          <button class="touch-action fire" data-action="fire" aria-label="射击">开火</button>
+          <button class="touch-action" data-key="Space" aria-label="跳跃">跳跃</button>
+          <button class="touch-action" data-key="ShiftLeft" aria-label="冲刺">冲刺</button>
+          <button class="touch-action" data-action="reload" aria-label="换弹">换弹</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
