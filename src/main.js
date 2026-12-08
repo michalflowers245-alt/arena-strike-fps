@@ -317,6 +317,7 @@ document.querySelector('[data-action="reload"]').addEventListener('pointerdown',
   event.preventDefault();
   startReload();
 });
+document.querySelector('[data-action="pause"]').addEventListener('click', () => togglePause());
 
 // ─────────────────────────────────────────────
 // Player state
